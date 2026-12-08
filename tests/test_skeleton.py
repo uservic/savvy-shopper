@@ -8,7 +8,7 @@ def test_load_smartphones_domain_inheritance():
     assert cfg["domain_id"] == "smartphones"
     assert "4pda.to" in cfg["trusted_forums"]
     assert "youtube.com" in cfg["blacklisted_domains"]
-    assert cfg["pricing_rules"]["min_budget_ratio"] == 0.60
+    assert cfg["pricing_rules"]["min_budget_ratio"] == 0.40
 
 
 def test_basic_price_strategy_corridor():

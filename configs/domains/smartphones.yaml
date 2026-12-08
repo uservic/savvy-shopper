@@ -8,8 +8,8 @@ trusted_forums:
   - "reddit.com"
 
 search_templates:
-  forum_research: 'site:{domain} "{model}" обсуждение покупка'
-  marketplace_price: 'site:{domain} "{model}" {memory_config}'
+  forum_research: "site:{domain} {model} отзывы"
+  marketplace_pricing: "site:{domain} {model} купить цена руб"
 
 sku_normalization_schema:
   required_fields:

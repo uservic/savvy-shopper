@@ -1,0 +1,30 @@
+# Python кэш и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Настройки IDE (PyCharm, VS Code)
+.idea/
+.vscode/
+
+# Локальные переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Кэш автотестов и отчёты о покрытии (pytest / coverage)
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db

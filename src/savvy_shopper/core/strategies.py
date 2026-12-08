@@ -9,7 +9,16 @@ class BasicPriceStrategy(PriceComparisonStrategy):
         if not offers:
             return {"low": None, "median": None, "high": None, "offers": []}
 
-        sorted_offers = sorted(offers, key=lambda x: x["price_rub"])
+        seen: set[tuple[str, str, int]] = set()
+        unique_offers: list[dict] = []
+        for item in offers:
+            key = (item.get("shop", "unknown"), item["title"], item["price_rub"])
+            if key not in seen:
+                seen.add(key)
+                unique_offers.append(item)
+
+        sorted_offers = sorted(unique_offers, key=lambda x: x["price_rub"])
+
         prices = [item["price_rub"] for item in sorted_offers]
         median_price = statistics.median(prices)
 

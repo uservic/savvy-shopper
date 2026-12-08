@@ -1,5 +1,5 @@
 # Архитектура системы SavvyShopper (КТ-2)
-**Дата актуализации:** 24.11.2026  
+**Дата актуализации:** 08.12.2026  
 **Статус:** Утверждено для КТ-2
 
 ---
@@ -29,7 +29,7 @@ graph LR
 ```mermaid
 graph TD
     subgraph Host ["Хост-машина (Ubuntu/WSL2, RTX 4090 24GB VRAM)"]
-        Ollama["Ollama Engine (Модель qwen2.5:14b) [NFR-001, NFR-002: ≤12GB VRAM]"]
+        Ollama["Ollama Engine (MVP: qwen2.5:3b / Prod: qwen2.5:14b) [NFR-001, NFR-002: ≤12GB VRAM]"]
         
         subgraph Docker ["Контур Docker Compose (savvy-network)"]
             UI["Frontend: Streamlit (:8501) (Zero-Config UI)"]
@@ -76,35 +76,55 @@ erDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    actor U as Покупатель
-    participant UI as Streamlit UI
-    participant API as FastAPI + Queue [NFR-003]
+    participant UI as Web-клиент (Streamlit)
+    participant API as Backend (FastAPI) [NFR-003, NFR-007]
     participant DB as PostgreSQL
-    participant LLM as Ollama (Qwen2.5-14B) [NFR-001]
-    participant Web as Поиск / Форумы
+    participant LLM as Локальная LLM (Ollama) [NFR-001]
+    participant Web as Поиск / Форумы [ADR-003]
 
-    U->>UI: Вводит запрос ("флагман самсунг в подарок")
-    UI->>API: POST /api/v1/sessions
+    %% Этап 1: Создание сессии и уточняющий диалог (US-001)
+    UI->>API: POST /api/v1/sessions (свободный запрос)
     API->>DB: INSERT (status=PENDING)
     API-->>UI: 201 Created (session_id) [NFR-007: ≤200ms]
 
-    Note over API,LLM: Захват gpu_semaphore(1) [NFR-002, NFR-003]
+    Note over API,LLM: Захват llm_semaphore(1) [Очередь FIFO, NFR-003]
     API->>DB: UPDATE status=PROCESSING
-    API->>Web: Поиск веток форумов + RegEx-антиспам [NFR-004]
+    API->>LLM: Агент-интервьюер: проверка полноты параметров
+
+    opt Не хватает критических параметров (US-001 / AC-003)
+        LLM-->>API: JSON: 2–3 уточняющих вопроса
+        API->>DB: UPDATE status=WAITING_FOR_INFO
+        UI->>API: GET /api/v1/sessions/{id}
+        API-->>UI: Показ вопросов в интерфейсе
+        UI->>API: POST /api/v1/sessions/{id}/reply (ответ пользователя)
+        API->>DB: UPDATE chat_history, status=PENDING
+        Note over API,LLM: Повторный захват llm_semaphore(1)
+    end
+
+    %% Этап 2: Ресерч и генерация чек-листа рисков (US-002, US-003)
+    API->>Web: Поисковый доркинг по форумам (4PDA, iXBT, Reddit)
 
     alt Штатный сценарий (Данные получены)
-        Web-->>API: Очищенные тексты форумов
-        API->>LLM: Экстракция чек-листа рисков (JSON)
-        LLM-->>API: JSON-список рисков
-        API->>Web: Доркинг цен по площадкам [ADR-003]
-        Web-->>API: Сырые карточки товаров
-        API->>LLM: Нормализация SKU (RAM/ROM) [NFR-005]
-        LLM-->>API: Валидные конфигурации + BasicPriceStrategy
-        API->>DB: UPDATE status=COMPLETED, result_markdown [NFR-008]
+        Web-->>API: HTML страниц + сниппеты
+        API->>API: Декодирование (win-1251) + RegEx-антиспам [NFR-004]
+        API->>LLM: Агент-техноэксперт: извлечение рисков (JSON)
+        LLM-->>API: JSON-чек-лист рисков (регион, пломбы, CPU)
+
+        %% Этап 3: Анализ цен и SKU Matching (US-004)
+        API->>Web: Доркинг цен по доверенным площадкам
+        Web-->>API: Сырые товарные карточки
+        API->>LLM: Агент-аналитик: нормализация SKU (RAM/ROM) [NFR-005]
+        LLM-->>API: Валидные лоты без аксессуаров (<60%)
+        API->>API: BasicPriceStrategy: расчет Низ — Середина — Верх
+
+        %% Этап 4: Сборка отчета и выдача результата (US-005)
+        API->>LLM: Агент-редактор: генерация справки .md [NFR-008]
+        LLM-->>API: Готовый отчет (с реальными URL из поиска)
+        API->>DB: UPDATE status=COMPLETED, result_markdown, price_corridor
         UI->>API: GET /api/v1/sessions/{id}
-        API-->>UI: Отчет .md + график ценового коридора
-    else Ветка отказа (Таймаут сети / HTTP 403-429) [NFR-006]
-        Web--xAPI: ConnectionError / HTTP 429
+        API-->>UI: Отображение справки .md и графика цен
+    else Ветка отказа (Таймаут сети / Сбой внешнего сайта) [NFR-006]
+        Web--xAPI: ConnectionError / HTTP 403-429
         API->>DB: UPDATE status=FAILED, error_message [NFR-006]
         UI->>API: GET /api/v1/sessions/{id}
         API-->>UI: Уведомление об ошибке без падения сервера

@@ -7,13 +7,17 @@ blacklisted_domains:
   - "dzen.ru"
   - "vk.com"
   - "tiktok.com"
+  - "avito.ru"
 
 trusted_marketplaces:
-  - "dns-shop.ru"
   - "citilink.ru"
+  - "mvideo.ru"
+  - "biggeek.ru"
+  - "cifrus.ru"
+  - "wishmaster.me"
+  - "dns-shop.ru"
   - "ozon.ru"
   - "market.yandex.ru"
-  - "mvideo.ru"
 
 spam_regex_patterns:
   - "(?i)промокод"
@@ -23,6 +27,6 @@ spam_regex_patterns:
   - "(?i)скидка по ссылке"
 
 pricing_rules:
-  min_budget_ratio: 0.60  # Отсекаем аксессуары и мусор дешевле 60% бюджета
+  min_budget_ratio: 0.4  # Отсекаем аксессуары и мусор дешевле 40% бюджета
   default_strategy: "BasicPriceStrategy"
   disclaimer: "Цены носят индикативный характер (оценка по анонимной сессии). Итоговая стоимость зависит от вашей персональной скидки (СПП), оплаты картой площадки и региона доставки."

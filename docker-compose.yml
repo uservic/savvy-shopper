@@ -16,22 +16,49 @@ services:
       timeout: 5s
       retries: 5
 
+  ollama:
+    image: dockerhub.timeweb.cloud/ollama/ollama:latest
+    container_name: savvy_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama-puller:
+    image: dockerhub.timeweb.cloud/ollama/ollama:latest
+    container_name: savvy_ollama_puller
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    entrypoint: ["/bin/sh", "-c", "ollama pull $$OLLAMA_MODEL"]
+    restart: "no"
+
   backend:
     build: .
     container_name: savvy_backend
-    command: uvicorn savvy_shopper.main:app --host 0.0.0.0 --port 8000
-    volumes:
-      - .:/app
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://savvy:savvy_secret@db:5432/savvy_shopper}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    command: sh -c "alembic upgrade head && uvicorn savvy_shopper.main:app --host 0.0.0.0 --port 8000"
     ports:
       - "8000:8000"
-    environment:
-      DATABASE_URL: postgresql+asyncpg://savvy:savvy_pass@db:5432/savvy_db
-      OLLAMA_BASE_URL: http://docker.internal
-      OLLAMA_MODEL: qwen2.5:14b
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/app
     depends_on:
       db:
+        condition: service_healthy
+      ollama:
         condition: service_healthy
 
   frontend:
@@ -40,6 +67,8 @@ services:
     command: streamlit run src/savvy_shopper/ui/app.py --server.port 8501 --server.address 0.0.0.0
     ports:
       - "8501:8501"
+    volumes:
+      - .:/app
     environment:
       API_URL: http://backend:8000
     depends_on:
@@ -47,3 +76,4 @@ services:
 
 volumes:
   postgres_data:
+  ollama_models:

@@ -1,0 +1,411 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1701.61 1686.8" width="1701.61" height="1686.8" id="m7ec9e9__root" data-diagram-type="sequence">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dashed .m-path,.mercat .m-edge--dashed{stroke-dasharray:5 4}.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-shape-note-fold{fill:none;stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .t-caption{font-size:10px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m7ec9e9__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}</style>
+  <style data-mercat-style="theme-dark">#m7ec9e9__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}</style>
+  <style data-mercat-style="type">#m7ec9e9__root .seq-lifeline&gt;.m-path{fill:none;stroke:var(--m-line);stroke-width:0.75px;stroke-dasharray:6 4}#m7ec9e9__root .seq-block-box{fill:none;stroke:var(--m-node-stroke);stroke-width:1.5px}#m7ec9e9__root .seq-block-badge&gt;.m-shape{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1.5px}#m7ec9e9__root .seq-block-badge&gt;.m-label{fill:var(--m-text)}#m7ec9e9__root .seq-block-guard&gt;.m-label{fill:var(--m-text)}#m7ec9e9__root .seq-block-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:0.85px;stroke-dasharray:5 3}#m7ec9e9__root .seq-number-bg{fill:var(--m-line);stroke:var(--m-bg);stroke-width:1px}#m7ec9e9__root .seq-number{fill:var(--m-bg)}</style>
+  <g class="mercat mercat-sequence">
+    <defs>
+      <marker id="m7ec9e9__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+      <marker id="m7ec9e9__mk-cross" refX="5" refY="4.2" markerWidth="10" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 7.4 M 9 1 L 1 7.4" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linecap="round"/>
+      </marker>
+    </defs>
+    <g>
+      <g class="seq-lifeline">
+        <line x1="127.55" y1="70" x2="127.55" y2="1616.8" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="506.59" y1="70" x2="506.59" y2="1616.8" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="939.97" y1="70" x2="939.97" y2="1616.8" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="1272.75" y1="70" x2="1272.75" y2="1616.8" class="m-path"/>
+      </g>
+      <g class="seq-lifeline">
+        <line x1="1562.3" y1="70" x2="1562.3" y2="1616.8" class="m-path"/>
+      </g>
+      <g class="m-group seq-block" id="m7ec9e9__group__opt_5f0" data-role="group">
+        <rect x="73.55" y="346.55" width="1249.19" height="329.85" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge">
+          <polygon points="73.55,346.55 115.55,346.55 115.55,361.05 110.05,366.55 73.55,366.55" class="m-shape"/>
+          <text x="93.59" y="356.55" class="m-label t-edge" text-anchor="middle">opt</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="139.55" y="356.55" class="m-label t-edge" text-anchor="start">Не хватает критических параметров (US-001 / AC-003)</text>
+        </g>
+      </g>
+      <g class="m-group seq-block" id="m7ec9e9__group__alt_5f1" data-role="group">
+        <rect x="73.55" y="735.7" width="1538.75" height="861.1" rx="2" ry="2" class="m-frame seq-block-box"/>
+        <g class="seq-block-badge">
+          <polygon points="73.55,735.7 115.55,735.7 115.55,750.2 110.05,755.7 73.55,755.7" class="m-shape"/>
+          <text x="93.59" y="745.7" class="m-label t-edge" text-anchor="middle">alt</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="139.55" y="745.7" class="m-label t-edge" text-anchor="start">Штатный сценарий (Данные получены)</text>
+        </g>
+        <line x1="73.55" y1="1393.3" x2="1612.3" y2="1393.3" class="m-path seq-block-divider"/>
+        <g class="seq-block-badge">
+          <polygon points="73.55,1393.3 115.55,1393.3 115.55,1407.8 110.05,1413.3 73.55,1413.3" class="m-shape"/>
+          <text x="93.59" y="1403.3" class="m-label t-edge" text-anchor="middle">else</text>
+        </g>
+        <g class="seq-block-guard">
+          <text x="139.55" y="1403.3" class="m-label t-edge" text-anchor="start">Ветка отказа (Таймаут сети / Сбой внешнего сайта) [NFR-006]</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__UI__API__0" data-role="connector">
+        <path d="M 127.55 109.3 L 506.59 109.3" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="97.15" class="m-label t-edge" text-anchor="middle">POST /api/v1/sessions (свободный запрос)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="127.55" cy="109.3" r="9" class="seq-number-bg"/>
+          <text x="127.55" y="109.3" class="m-label seq-number t-caption" text-anchor="middle">1</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__0" data-role="connector">
+        <path d="M 506.59 152.6 L 939.97 152.6" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="140.45" class="m-label t-edge" text-anchor="middle">INSERT (status=PENDING)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="152.6" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="152.6" class="m-label seq-number t-caption" text-anchor="middle">2</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__API__UI__0" data-role="connector">
+        <path d="M 506.59 195.9 L 127.55 195.9" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="183.75" class="m-label t-edge" text-anchor="middle">201 Created (session_id) [NFR-007: ≤200ms]</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="195.9" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="195.9" class="m-label seq-number t-caption" text-anchor="middle">3</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__1" data-role="connector">
+        <path d="M 506.59 271.25 L 939.97 271.25" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="259.1" class="m-label t-edge" text-anchor="middle">UPDATE status=PROCESSING</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="271.25" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="271.25" class="m-label seq-number t-caption" text-anchor="middle">4</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__LLM__0" data-role="connector">
+        <path d="M 506.59 314.55 L 1272.75 314.55" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="302.4" class="m-label t-edge" text-anchor="middle">Агент-интервьюер: проверка полноты параметров</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="314.55" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="314.55" class="m-label seq-number t-caption" text-anchor="middle">5</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__LLM__API__0" data-role="connector">
+        <path d="M 1272.75 399.85 L 506.59 399.85" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1106.36" y="387.7" class="m-label t-edge" text-anchor="middle">JSON: 2–3 уточняющих вопроса</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1272.75" cy="399.85" r="9" class="seq-number-bg"/>
+          <text x="1272.75" y="399.85" class="m-label seq-number t-caption" text-anchor="middle">6</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__2" data-role="connector">
+        <path d="M 506.59 443.15 L 939.97 443.15" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="431" class="m-label t-edge" text-anchor="middle">UPDATE status=WAITING_FOR_INFO</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="443.15" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="443.15" class="m-label seq-number t-caption" text-anchor="middle">7</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__UI__API__1" data-role="connector">
+        <path d="M 127.55 486.45 L 506.59 486.45" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="474.3" class="m-label t-edge" text-anchor="middle">GET /api/v1/sessions/{id}</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="127.55" cy="486.45" r="9" class="seq-number-bg"/>
+          <text x="127.55" y="486.45" class="m-label seq-number t-caption" text-anchor="middle">8</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__API__UI__1" data-role="connector">
+        <path d="M 506.59 529.75 L 127.55 529.75" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="517.6" class="m-label t-edge" text-anchor="middle">Показ вопросов в интерфейсе</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="529.75" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="529.75" class="m-label seq-number t-caption" text-anchor="middle">9</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__UI__API__2" data-role="connector">
+        <path d="M 127.55 573.05 L 506.59 573.05" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="560.9" class="m-label t-edge" text-anchor="middle">POST /api/v1/sessions/{id}/reply (ответ пользователя)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="127.55" cy="573.05" r="9" class="seq-number-bg"/>
+          <text x="127.55" y="573.05" class="m-label seq-number t-caption" text-anchor="middle">10</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__3" data-role="connector">
+        <path d="M 506.59 616.35 L 939.97 616.35" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="604.2" class="m-label t-edge" text-anchor="middle">UPDATE chat_history, status=PENDING</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="616.35" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="616.35" class="m-label seq-number t-caption" text-anchor="middle">11</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__Web__0" data-role="connector">
+        <path d="M 506.59 703.7 L 1562.3 703.7" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="691.55" class="m-label t-edge" text-anchor="middle">Поисковый доркинг по форумам (4PDA, iXBT, Reddit)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="703.7" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="703.7" class="m-label seq-number t-caption" text-anchor="middle">12</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__Web__API__0" data-role="connector">
+        <path d="M 1562.3 789 L 506.59 789" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1417.53" y="776.85" class="m-label t-edge" text-anchor="middle">HTML страниц + сниппеты</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1562.3" cy="789" r="9" class="seq-number-bg"/>
+          <text x="1562.3" y="789" class="m-label seq-number t-caption" text-anchor="middle">13</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__API__0" data-role="connector">
+        <path d="M 506.59 813 L 530.59 813 A 6 6 0 0 1 536.59 819 L 536.59 837 A 6 6 0 0 1 530.59 843 L 506.59 843" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="544.59" y="828" class="m-label t-edge" text-anchor="start">Декодирование (win-1251) + RegEx-антиспам [NFR-004]</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="813" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="813" class="m-label seq-number t-caption" text-anchor="middle">14</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__LLM__1" data-role="connector">
+        <path d="M 506.59 886.3 L 1272.75 886.3" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="874.15" class="m-label t-edge" text-anchor="middle">Агент-техноэксперт: извлечение рисков (JSON)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="886.3" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="886.3" class="m-label seq-number t-caption" text-anchor="middle">15</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__LLM__API__1" data-role="connector">
+        <path d="M 1272.75 929.6 L 506.59 929.6" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1106.36" y="917.45" class="m-label t-edge" text-anchor="middle">JSON-чек-лист рисков (регион, пломбы, CPU)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1272.75" cy="929.6" r="9" class="seq-number-bg"/>
+          <text x="1272.75" y="929.6" class="m-label seq-number t-caption" text-anchor="middle">16</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__Web__1" data-role="connector">
+        <path d="M 506.59 972.9 L 1562.3 972.9" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="960.75" class="m-label t-edge" text-anchor="middle">Доркинг цен по доверенным площадкам</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="972.9" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="972.9" class="m-label seq-number t-caption" text-anchor="middle">17</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__Web__API__1" data-role="connector">
+        <path d="M 1562.3 1016.2 L 506.59 1016.2" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1417.53" y="1004.05" class="m-label t-edge" text-anchor="middle">Сырые товарные карточки</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1562.3" cy="1016.2" r="9" class="seq-number-bg"/>
+          <text x="1562.3" y="1016.2" class="m-label seq-number t-caption" text-anchor="middle">18</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__LLM__2" data-role="connector">
+        <path d="M 506.59 1059.5 L 1272.75 1059.5" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="1047.35" class="m-label t-edge" text-anchor="middle">Агент-аналитик: нормализация SKU (RAM/ROM) [NFR-005]</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1059.5" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1059.5" class="m-label seq-number t-caption" text-anchor="middle">19</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__LLM__API__2" data-role="connector">
+        <path d="M 1272.75 1102.8 L 506.59 1102.8" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1106.36" y="1090.65" class="m-label t-edge" text-anchor="middle">Валидные лоты без аксессуаров (&lt;60%)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1272.75" cy="1102.8" r="9" class="seq-number-bg"/>
+          <text x="1272.75" y="1102.8" class="m-label seq-number t-caption" text-anchor="middle">20</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__API__1" data-role="connector">
+        <path d="M 506.59 1126.8 L 530.59 1126.8 A 6 6 0 0 1 536.59 1132.8 L 536.59 1150.8 A 6 6 0 0 1 530.59 1156.8 L 506.59 1156.8" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="544.59" y="1141.8" class="m-label t-edge" text-anchor="start">BasicPriceStrategy: расчет Низ — Середина — Верх</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1126.8" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1126.8" class="m-label seq-number t-caption" text-anchor="middle">21</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__LLM__3" data-role="connector">
+        <path d="M 506.59 1200.1 L 1272.75 1200.1" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="1187.95" class="m-label t-edge" text-anchor="middle">Агент-редактор: генерация справки .md [NFR-008]</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1200.1" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1200.1" class="m-label seq-number t-caption" text-anchor="middle">22</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__LLM__API__3" data-role="connector">
+        <path d="M 1272.75 1243.4 L 506.59 1243.4" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="1106.36" y="1231.25" class="m-label t-edge" text-anchor="middle">Готовый отчет (с реальными URL из поиска)</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1272.75" cy="1243.4" r="9" class="seq-number-bg"/>
+          <text x="1272.75" y="1243.4" class="m-label seq-number t-caption" text-anchor="middle">23</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__4" data-role="connector">
+        <path d="M 506.59 1286.7 L 939.97 1286.7" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="1274.55" class="m-label t-edge" text-anchor="middle">UPDATE status=COMPLETED, result_markdown, price_corridor</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1286.7" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1286.7" class="m-label seq-number t-caption" text-anchor="middle">24</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__UI__API__3" data-role="connector">
+        <path d="M 127.55 1330 L 506.59 1330" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="1317.85" class="m-label t-edge" text-anchor="middle">GET /api/v1/sessions/{id}</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="127.55" cy="1330" r="9" class="seq-number-bg"/>
+          <text x="127.55" y="1330" class="m-label seq-number t-caption" text-anchor="middle">25</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__API__UI__2" data-role="connector">
+        <path d="M 506.59 1373.3 L 127.55 1373.3" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="1361.15" class="m-label t-edge" text-anchor="middle">Отображение справки .md и графика цен</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1373.3" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1373.3" class="m-label seq-number t-caption" text-anchor="middle">26</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__Web__API__2" data-role="connector">
+        <path d="M 1562.3 1446.9 L 506.59 1446.9" class="m-path" marker-end="url(#m7ec9e9__mk-cross)"/>
+        <g class="m-edge-label">
+          <text x="1417.53" y="1434.75" class="m-label t-edge" text-anchor="middle">ConnectionError / HTTP 403-429</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="1562.3" cy="1446.9" r="9" class="seq-number-bg"/>
+          <text x="1562.3" y="1446.9" class="m-label seq-number t-caption" text-anchor="middle">27</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__API__DB__5" data-role="connector">
+        <path d="M 506.59 1490.2 L 939.97 1490.2" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="723.28" y="1478.05" class="m-label t-edge" text-anchor="middle">UPDATE status=FAILED, error_message [NFR-006]</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1490.2" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1490.2" class="m-label seq-number t-caption" text-anchor="middle">28</text>
+        </g>
+      </g>
+      <g class="m-node m-edge" id="m7ec9e9__edge__UI__API__4" data-role="connector">
+        <path d="M 127.55 1533.5 L 506.59 1533.5" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="1521.35" class="m-label t-edge" text-anchor="middle">GET /api/v1/sessions/{id}</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="127.55" cy="1533.5" r="9" class="seq-number-bg"/>
+          <text x="127.55" y="1533.5" class="m-label seq-number t-caption" text-anchor="middle">29</text>
+        </g>
+      </g>
+      <g class="m-node m-edge m-edge--dashed" id="m7ec9e9__edge__API__UI__3" data-role="connector">
+        <path d="M 506.59 1576.8 L 127.55 1576.8" class="m-path" marker-end="url(#m7ec9e9__mk-arrow)"/>
+        <g class="m-edge-label">
+          <text x="317.07" y="1564.65" class="m-label t-edge" text-anchor="middle">Уведомление об ошибке без падения сервера</text>
+        </g>
+        <g class="seq-number-badge">
+          <circle cx="506.59" cy="1576.8" r="9" class="seq-number-bg"/>
+          <text x="506.59" y="1576.8" class="m-label seq-number t-caption" text-anchor="middle">30</text>
+        </g>
+      </g>
+      <g class="m-node m-note m-node--note seq-note" id="m7ec9e9__node__note_5f0" data-role="annotation">
+        <polygon points="731.63,209.65 1042.45,209.65 1047.71,214.91 1047.71,235.95 731.63,235.95" class="m-shape"/>
+        <polyline points="1042.45,209.65 1042.45,214.91 1047.71,214.91" class="m-shape-note-fold"/>
+        <text x="889.67" y="222.8" class="m-label t-edge" text-anchor="middle">Захват llm_semaphore(1) [Очередь FIFO, NFR-003]</text>
+      </g>
+      <g class="m-node m-note m-node--note seq-note" id="m7ec9e9__node__note_5f1" data-role="annotation">
+        <polygon points="772.24,630.1 1001.84,630.1 1007.1,635.36 1007.1,656.4 772.24,656.4" class="m-shape"/>
+        <polyline points="1001.84,630.1 1001.84,635.36 1007.1,635.36" class="m-shape-note-fold"/>
+        <text x="889.67" y="643.25" class="m-label t-edge" text-anchor="middle">Повторный захват llm_semaphore(1)</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m7ec9e9__node__UI" data-role="actor">
+        <rect x="30" y="30" width="195.1" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="127.55" y="50" class="m-label t-label" text-anchor="middle">Web-клиент (Streamlit)</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m7ec9e9__node__API" data-role="actor">
+        <rect x="350.43" y="30" width="312.32" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="506.59" y="50" class="m-label t-label" text-anchor="middle">Backend (FastAPI) [NFR-003, NFR-007]</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m7ec9e9__node__DB" data-role="actor">
+        <rect x="878.79" y="30" width="122.35" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="939.97" y="50" class="m-label t-label" text-anchor="middle">PostgreSQL</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m7ec9e9__node__LLM" data-role="actor">
+        <rect x="1132.5" y="30" width="280.5" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1272.75" y="50" class="m-label t-label" text-anchor="middle">Локальная LLM (Ollama) [NFR-001]</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor" id="m7ec9e9__node__Web" data-role="actor">
+        <rect x="1453" y="30" width="218.62" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1562.3" y="50" class="m-label t-label" text-anchor="middle">Поиск / Форумы [ADR-003]</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="30" y="1616.8" width="195.1" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="127.55" y="1636.8" class="m-label t-label" text-anchor="middle">Web-клиент (Streamlit)</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="350.43" y="1616.8" width="312.32" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="506.59" y="1636.8" class="m-label t-label" text-anchor="middle">Backend (FastAPI) [NFR-003, NFR-007]</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="878.79" y="1616.8" width="122.35" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="939.97" y="1636.8" class="m-label t-label" text-anchor="middle">PostgreSQL</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="1132.5" y="1616.8" width="280.5" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1272.75" y="1636.8" class="m-label t-label" text-anchor="middle">Локальная LLM (Ollama) [NFR-001]</text>
+      </g>
+      <g class="m-node m-node--round-rect seq-actor">
+        <rect x="1453" y="1616.8" width="218.62" height="40" rx="4" ry="4" class="m-shape"/>
+        <text x="1562.3" y="1636.8" class="m-label t-label" text-anchor="middle">Поиск / Форумы [ADR-003]</text>
+      </g>
+    </g>
+  </g>
+</svg>
