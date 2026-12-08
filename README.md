@@ -24,28 +24,75 @@
 
 ---
 
-## 🚀 Быстрый старт (Каркас _КТ-2_)
-Запуск базы данных PostgreSQL, REST API (FastAPI) и веб-интерфейса (Streamlit) одной командой:
+## 🚀 Быстрый старт ( _КТ-3_)
+## Запуск проекта и выбор профиля LLM (`.env`)
+
+Проект поддерживает два режима работы через единый файл конфигурации `.env` и Compose-оверлеи:
+
+1. **Подготовьте файл окружения:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Выберите сценарий запуска под ваше оборудование:**
+
+### Вариант А. Запуск без видеокарты (CPU, лёгкая модель `qwen2.5:3b`)
+Подходит для запуска на ноутбуке или сервере без дискретной видеокарты. Использует компактные промпты `configs/prompts/compact_3b.yaml`.
+1. Укажите в `.env`:
+   ```env
+   OLLAMA_MODEL=qwen2.5:3b
+   ```
+2. Поднимите сервисы и загрузите модель:
+   ```bash
+   docker compose up -d
+   docker compose exec ollama ollama pull qwen2.5:3b
+   ```
+
+### Вариант Б. Боевой режим на NVIDIA GPU (16+ ГБ VRAM, модель `qwen2.5:14b`)
+Использует полную 14B-модель и расширенные промпты `configs/prompts/full_14b.yaml`.
+1. Укажите в `.env`:
+   ```env
+   OLLAMA_MODEL=qwen2.5:14b
+   ```
+2. Поднимите сервисы с GPU-оверлеем и загрузите модель:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+   docker compose exec ollama ollama pull qwen2.5:14b
+   ```
+
+3. **Доступные интерфейсы после запуска:**
+   * **Веб-интерфейс (Streamlit UI):** `http://localhost:8501`
+   * **REST API и Swagger-документация:** `http://localhost:8000/docs`
+   * **Проверка здоровья сервиса:** `http://localhost:8000/health`
+
+## Запуск тестов и проверка качества
+
 ```bash
-docker compose up -d --build
+# Прогон unit-, интеграционных и E2E API-тестов с замером покрытия (78%)
+docker compose exec backend pytest -v --cov=savvy_shopper --cov-report=term-missing
+
+# Проверка линтером и анализатором типов
+docker compose exec backend ruff check src tests
+docker compose exec backend mypy src --ignore-missing-imports --no-strict-optional
 ```
-После запуска сервисы доступны по адресам:
-* **Веб-интерфейс (Zero-Config чат):** `http://localhost:8501`
-* **Swagger UI (Документация API):** `http://localhost:8000/docs`
 
 ## 📂 Навигация по репозиторию
-Вся техническая и продуктовая документация ведется в Markdown по стандарту проекта:
-*   `docs/product/brief.md` — [Паспорт проекта (КТ-1)](docs/product/brief.md): ценностное предложение, бизнес-метрики, границы MVP и реестр рисков.
-*   `docs/requirements/stories.md` — [Пользовательские истории (User Stories)](docs/requirements/stories.md): карточки фич, критерии приемки (AC) и трассируемость.
-*   `docs/requirements/nfr.md` — [Реестр нефункциональных требований (NFR)](docs/requirements/nfr.md): лимиты VRAM, защита от рекламы, точность SKU и методы проверки.
-*   `docs/requirements/usm.md` — [User Story Map (Карта историй)](docs/requirements/usm.md): визуальная схема пути пользователя и разделение релизных инкрементов.
+Вся техническая, тестовая и продуктовая документация ведётся в Markdown по стандарту проекта:
+* `docs/product/brief.md` — [Паспорт проекта (КТ-1)](docs/product/brief.md): ценностное предложение, бизнес-метрики, границы MVP и реестр рисков.
+* `docs/requirements/stories.md` — [Пользовательские истории (User Stories)](docs/requirements/stories.md): карточки фич, критерии приёмки (AC) и трассируемость.
+* `docs/requirements/nfr.md` — [Реестр нефункциональных требований (NFR)](docs/requirements/nfr.md): лимиты VRAM, защита от рекламы, точность SKU и методы проверки.
+* `docs/requirements/usm.md` — [User Story Map (Карта историй)](docs/requirements/usm.md): визуальная схема пути пользователя и разделение релизных инкрементов.
+* `docs/architecture/architecture.md` — [Архитектура и ADR (КТ-2)](docs/architecture/architecture.md): схема взаимодействия компонентов, конечный автомат агентов и [OpenAPI-спецификация](docs/architecture/openapi.json).
+* `docs/quality/report.md` — [Единый отчёт качества (КТ-3)](docs/quality/report.md): результаты автотестов, статического анализа (`ruff`, `mypy`) и матрица проверенных требований.
+* `docs/deploy/log.md` — [Журнал развёртывания (CD)](docs/deploy/log.md): история релизов и регламент smoke-тестирования.
 
 ---
 
 ## 🛠️ Технологический стек
-*   **Backend & API:** Python 3.11+, FastAPI, Uvicorn, Pydantic v2.
-*   **Оркестрация ИИ:** Детерминированный конечный автомат (State Machine) на чистом Python + локальный движок Ollama (`qwen2.5:14b`).
-*   **Поиск и очистка данных:** `duckduckgo-search` (Search Engine Dorking), `trafilatura`, эвристический антирекламный фильтр.
-*   **База данных:** PostgreSQL 15 (асинхронный драйвер `asyncpg`, SQLAlchemy 2.0, Alembic).
-*   **Frontend (MVP):** Streamlit (чат-интерфейс).
-*   **Инфраструктура и тесты:** Docker, Docker Compose, Pytest, `respx` / `vcrpy`.
+* **Backend & API:** Python 3.11+, FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`).
+* **Оркестрация ИИ:** Детерминированный конечный автомат (State Machine) с очередью инференса (`asyncio.Semaphore(1)`) + локальный движок Ollama (`qwen2.5:14b` для GPU и `qwen2.5:3b` для CPU).
+* **Поиск и очистка данных:** `ddgs` (поисковый доркинг), `trafilatura` (очистка обсуждений форумов), параллельный парсер цен `schema.org` / OpenGraph (`httpx`), эвристический антирекламный фильтр.
+* **База данных:** PostgreSQL 15 (асинхронный драйвер `asyncpg`, SQLAlchemy 2.0, миграции Alembic, хранение `execution_trace` в `JSONB`).
+* **Frontend (MVP):** Streamlit (двухколоночный интерфейс: диалог + таблица сравнения цен, загрузка последнего отчёта из БД, экспорт в `.md` и панель пошаговой трассировки агентов).
+* **Инфраструктура, CI/CD и качество:** Docker, Docker Compose (CPU и GPU оверлеи через `.env`), GitHub Actions (`.github/workflows/ci-cd.yml`), `pytest`, `pytest-cov`, `aiosqlite`, `ruff`, `mypy`.
+

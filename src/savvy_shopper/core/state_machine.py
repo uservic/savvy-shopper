@@ -1,19 +1,24 @@
 import asyncio
 import json
+import logging
+import re
+import time
 import uuid
+
 from sqlalchemy import select
+
 from savvy_shopper.config import load_domain_config, load_prompts_for_model
-from savvy_shopper.core.agent_schemas import InterviewerOutput, MarketAnalystOutput, TechExpertOutput
+from savvy_shopper.core.agent_schemas import (
+    InterviewerOutput,
+    MarketAnalystOutput,
+    TechExpertOutput,
+)
 from savvy_shopper.core.interfaces import BaseLLMClient
 from savvy_shopper.core.strategies import BasicPriceStrategy
-from savvy_shopper.db.database import async_session_maker
+from savvy_shopper.db.database import async_session_maker as AsyncSessionLocal
 from savvy_shopper.db.models import ResearchSession
 from savvy_shopper.llm.ollama_client import OllamaClient
 from savvy_shopper.search.web_search import WebSearchService
-import logging
-import time
-from savvy_shopper.db.database import async_session_maker as AsyncSessionLocal
-
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,8 +28,6 @@ logging.basicConfig(
 logger = logging.getLogger("savvy_shopper.pipeline")
 # Глобальный семафор для защиты ресурсов локальной LLM (NFR-003: очередь FIFO, строго <= 1 инференса)
 llm_semaphore = asyncio.Semaphore(1)
-
-import re
 
 
 def filter_valid_offers(

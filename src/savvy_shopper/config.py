@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Any
+
 import yaml
 from pydantic_settings import BaseSettings
 
@@ -25,12 +26,12 @@ def load_domain_config(domain_name: str = "smartphones") -> dict[str, Any]:
     if not target_path.exists():
         raise FileNotFoundError(f"Конфигурация домена не найдена: {target_path}")
 
-    with open(target_path, "r", encoding="utf-8") as f:
+    with open(target_path, encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
     if "extends" in config:
         base_path = settings.domains_dir / config["extends"]
-        with open(base_path, "r", encoding="utf-8") as f:
+        with open(base_path, encoding="utf-8") as f:
             base_config = yaml.safe_load(f)
         merged = {**base_config, **config}
         merged.pop("extends", None)
@@ -47,5 +48,5 @@ def load_prompts_for_model(model_name: str | None = None) -> dict[str, Any]:
     if not prompt_path.exists():
         raise FileNotFoundError(f"Файл промптов не найден: {prompt_path}")
 
-    with open(prompt_path, "r", encoding="utf-8") as f:
+    with open(prompt_path, encoding="utf-8") as f:
         return yaml.safe_load(f)

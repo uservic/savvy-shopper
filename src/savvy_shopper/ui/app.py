@@ -1,7 +1,9 @@
 import os
 import time
+
 import requests
 import streamlit as st
+
 from savvy_shopper.ui.components import render_price_comparison
 
 API_URL = os.getenv("API_URL", "http://backend:8000")

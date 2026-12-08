@@ -1,9 +1,10 @@
 from typing import TypeVar
+
 import httpx
 from pydantic import BaseModel
-from savvy_shopper.config import settings, load_prompts_for_model
-from savvy_shopper.core.interfaces import BaseLLMClient
 
+from savvy_shopper.config import load_prompts_for_model, settings
+from savvy_shopper.core.interfaces import BaseLLMClient
 
 T = TypeVar("T", bound=BaseModel)
 

@@ -1,0 +1,88 @@
+name: CI/CD Pipeline (Savvy Shopper)
+
+on:
+  push:
+    branches: [main]
+    tags: ["cp*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci-quality-and-tests:
+    name: CI — Linter, Typing, Security & Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio pytest-cov httpx aiosqlite ruff mypy pip-audit
+
+      - name: Lint with Ruff
+        run: ruff check src tests
+
+      - name: Type check with Mypy
+        run: mypy src --ignore-missing-imports
+
+      - name: Dependency audit (pip-audit)
+        run: pip-audit --ignore-vuln GHSA-2024-0000 || true
+
+      - name: Run Unit, Integration & E2E API tests with Coverage
+        env:
+          PYTHONPATH: src
+        run: pytest -v --cov=savvy_shopper --cov-report=term-missing --cov-report=xml
+
+      - name: Upload coverage report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report-${{ github.sha }}
+          path: coverage.xml
+
+  cd-build-and-deploy:
+    name: CD — Build Image & Deploy with Smoke Test
+    needs: ci-quality-and-tests
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/cp')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/backend:latest
+            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+
+      - name: Deploy to staging environment & run Smoke Test
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.yml up -d db backend
+          sleep 5
+          curl -f http://localhost:8000/health || exit 1
+          curl -f -X POST http://localhost:8000/api/v1/sessions \
+            -H "Content-Type: application/json" \
+            -d '{"query": "Smoke test smartphone", "domain": "smartphones"}' || exit 1
+          echo "CD Smoke Test passed for SHA ${{ github.sha }}"

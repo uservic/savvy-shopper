@@ -1,8 +1,14 @@
 import uuid
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from savvy_shopper.api.schemas import SessionCreateRequest, SessionReplyRequest, SessionResponse
+
+from savvy_shopper.api.schemas import (
+    SessionCreateRequest,
+    SessionReplyRequest,
+    SessionResponse,
+)
 from savvy_shopper.core.state_machine import run_research_pipeline
 from savvy_shopper.db.database import get_db
 from savvy_shopper.db.models import ResearchSession

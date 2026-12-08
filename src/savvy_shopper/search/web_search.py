@@ -1,12 +1,14 @@
 import asyncio
 import logging
+from datetime import datetime
 from urllib.parse import urlparse
-from charset_normalizer import from_bytes
-from ddgs import DDGS
+
 import httpx
 import trafilatura
+from charset_normalizer import from_bytes
+from ddgs import DDGS
+
 from savvy_shopper.search.filters import filter_forum_spam, is_domain_allowed
-from datetime import datetime
 
 logger = logging.getLogger("savvy_shopper.search")
 

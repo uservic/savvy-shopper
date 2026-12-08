@@ -1,4 +1,5 @@
 import statistics
+
 from savvy_shopper.core.interfaces import PriceComparisonStrategy
 
 

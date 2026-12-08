@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
 from savvy_shopper.api.routes import router as sessions_router
-from savvy_shopper.db.database import Base, engine
 
 
 @asynccontextmanager

@@ -53,8 +53,11 @@ async def test_pipeline_clarification_then_completion(session_factory):
     with patch("savvy_shopper.core.state_machine.AsyncSessionLocal", session_factory), patch(
         "savvy_shopper.core.state_machine.OllamaClient"
     ) as mock_llm_cls, patch("savvy_shopper.core.state_machine.WebSearchService") as mock_search_cls:
-        mock_llm = mock_llm_cls.return_value
-        mock_search = mock_search_cls.return_value
+        mock_llm = AsyncMock()
+        mock_llm.model = "qwen2.5:14b"
+        mock_llm_cls.return_value = mock_llm
+        mock_search = AsyncMock()
+        mock_search_cls.return_value = mock_search
 
         # Шаг 1: Агент-интервьюер просит уточнить бюджет
         mock_llm.generate_structured = AsyncMock(
@@ -110,7 +113,14 @@ async def test_pipeline_clarification_then_completion(session_factory):
         mock_llm.generate_text = AsyncMock(return_value="# Итоговый отчет по Samsung Galaxy S25 Ultra")
         mock_search.search_fresh_models = AsyncMock(return_value="- Samsung Galaxy S25 Ultra: 72000 руб.")
         mock_search.search_forum_discussions = AsyncMock(
-            return_value=[{"url": "https://4pda.to", "title": "4PDA", "snippet": "Отзывы"}]
+            return_value=[
+                {
+                    "url": "https://4pda.to",
+                    "title": "4PDA",
+                    "snippet": "Отзывы",
+                    "source_forum": "4pda.to",
+                }
+            ]
         )
         mock_search.fetch_clean_page_text = AsyncMock(return_value="Подробный текст обсуждения с форума 4PDA.")
         mock_search.search_marketplace_offers = AsyncMock(
@@ -123,14 +133,23 @@ async def test_pipeline_clarification_then_completion(session_factory):
                 }
             ]
         )
-        mock_search.enrich_offers_with_page_prices = AsyncMock(side_effect=lambda x: x)
+        mock_search.enrich_offers_with_page_prices = AsyncMock(
+            return_value=[
+                {
+                    "title": "Samsung Galaxy S25 Ultra 256GB",
+                    "url": "https://citilink.ru",
+                    "snippet": "Цена на странице: 71990 руб. | Цена 71 990 ₽",
+                    "shop": "citilink.ru",
+                }
+            ]
+        )
 
         await run_research_pipeline(session_id)
 
         async with session_factory() as db:
             res = await db.execute(select(ResearchSession).where(ResearchSession.id == session_id))
             final_obj = res.scalar_one()
-            assert final_obj.status == "COMPLETED"
+            assert final_obj.status == "COMPLETED", f"Pipeline failed: {final_obj.error_message}"
             assert "Samsung Galaxy S25 Ultra" in final_obj.result_markdown
             assert final_obj.price_corridor["low"]["price_rub"] == 71990
             assert len(final_obj.execution_trace) >= 4
